@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>متجر حسون - خدمات Block Spin</title>
+  <style>
+    :root{
+      --bg:#f5f5f7;
+      --card:#ffffff;
+      --accent:#d9c7a6;
+      --muted:#9a9a9a;
+      --shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    *{box-sizing:border-box;font-family: "Segoe UI", Tahoma, Arial, sans-serif}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111;
+      padding:18px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .brand{font-weight:700;font-size:18px}
+    .controls{display:flex;gap:10px;align-items:center}
+
+    .btn{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,0.06);
+      padding:10px 14px;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn.accent{
+      background:linear-gradient(180deg,#f4e8d3,#e6d3af);
+      border-color:transparent;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+    }
+    .card .imgwrap{
+      background:linear-gradient(180deg,#2e2b4c,#26243d);
+      padding:14px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:120px;
+    }
+    .card img{
+      max-width:100%;
+      max-height:110px;
+      object-fit:contain;
+      border-radius:8px;
+      background:#fff;
+      padding:6px;
+    }
+    .card .body{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1;
+    }
+    .title{font-weight:700;font-size:14px}
+    .description {
+      font-size:13px;
+      color:#555;
+      margin-bottom:4px;
+      line-height:1.25;
+      min-height:30px; /* يحافظ على توازن البطاقات حتى لو كان الوصف قصير */
+    }
+    .price{color:var(--muted);font-size:13px}
+    .card .actions{
+      margin-top:auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .primary{
+      flex:1;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,0.06);
+      cursor:pointer;
+    }
+
+    /* modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+      padding:20px;
+    }
+    .modal{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      width:100%;
+      max-width:520px;
+      box-shadow:0 14px 40px rgba(0,0,0,0.35);
+    }
+    .modal h3{margin:0 0 10px 0}
+    .modal input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      margin-bottom:10px;
+      font-size:15px;
+    }
+    .row{display:flex;gap:8px}
+    .muted{color:var(--muted);font-size:13px}
+
+    .list-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:8px;
+      background:#fafafa;
+      margin-bottom:8px;
+      gap:10px;
+      font-size:14px;
+    }
+    .small{font-size:12px;color:#666;}
+
+    /* تحسين قابلية القراءة في شاشات صغيرة */
+    @media (max-width:420px){
+      .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+      .modal{padding:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">متجر حسون - خدمات Block Spin</div>
+    <div class="controls">
+      <button id="openListBtn" class="btn accent">قائمة الطلبات</button>
+    </div>
+  </div>
+
+  <div class="grid" id="productsGrid">
+    <!-- بطاقة 1 -->
+    <div class="card" data-id="p1">
+      <div class="imgwrap"><img src="ss.pdf" alt="صورة المنتج 1" /></div>
+      <div class="body">
+        <div class="title">حساب ملفل عشوائي</div>
+        <div class="description">حساب  عشوائي يمكن فيه مليون او لوت حلو ماتدري انت و حضك؟</div>
+        <div class="price">٣٥ ر.س</div>
+        <div class="actions"><button class="primary enter-name-btn">شراء</button></div>
+      </div>
+    </div>
+
+    <!-- بطاقة 2 -->
+    <div class="card" data-id="p2">
+      <div class="imgwrap"><img src="nyt.pdf" width="350" alt="صورة المنتج 2"/></div>
+      <div class="body">
+        <div class="title">إنشاء متجر</div>
+        <div class="description">خدمة إنشاء متجر إلكتروني و تصميم حلو.</div>
+        <div class="price">٤٥ ر.س</div>
+        <div class="actions"><button class="primary enter-name-btn">شراء</button></div>
+      </div>
+    </div>
+
+    <!-- إذا تبي تضيف بطاقات ثانية انسخ الصيغة فوق وغير المحتوى -->
+  </div>
+
+  <!-- مودال إدخال اسم الحساب -->
+  <div id="nameModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>سم حسابك روب</h3>
+      <input id="accountInput" placeholder="اكتب الاسم هنا..." />
+      <div class="row" style="margin-top:6px;">
+        <button id="saveNameBtn" class="btn accent">حفظ</button>
+        <button id="cancelNameBtn" class="btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال قائمة الطلبات -->
+  <div id="listModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>قائمة الطلبات</h3>
+      <div id="namesList" style="margin-top:10px;max-height:360px;overflow:auto"></div>
+      <div class="row" style="margin-top:8px;">
+        <button id="closeListBtn" class="btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'shop_orders_v3';
+    const nameModal = document.getElementById('nameModal');
+    const accountInput = document.getElementById('accountInput');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+    const cancelNameBtn = document.getElementById('cancelNameBtn');
+    const listModal = document.getElementById('listModal');
+    const openListBtn = document.getElementById('openListBtn');
+    const closeListBtn = document.getElementById('closeListBtn');
+    const namesList = document.getElementById('namesList');
+
+    let currentProductId = null;
+
+    function loadSaved(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch(e){ return []; }
+    }
+    function saveAll(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+    function addSaved(item){
+      const arr = loadSaved();
+      arr.push(item);
+      saveAll(arr);
+    }
+
+    function openNameModal(id){
+      currentProductId = id;
+      accountInput.value = '';
+      nameModal.style.display='flex';
+      accountInput.focus();
+    }
+    function closeNameModal(){
+      currentProductId=null;
+      nameModal.style.display='none';
+    }
+
+    // وصل الأزرار لكل بطاقة
+    document.querySelectorAll('.enter-name-btn').forEach(btn=>{
+      btn.onclick = e=>{
+        const card=e.target.closest('.card');
+        openNameModal(card.getAttribute('data-id'));
+      }
+    });
+    cancelNameBtn.onclick = closeNameModal;
+
+    saveNameBtn.onclick = ()=>{
+      const name = accountInput.value.trim();
+      if(!name){ alert("أدخل الاسم أولاً"); return; }
+
+      // الحصول على بيانات البطاقة
+      const card = document.querySelector(`.card[data-id="${currentProductId}"]`);
+      const productTitle = card ? card.querySelector('.title').textContent.trim() : 'منتج غير معروف';
+      const productDescription = card ? (card.querySelector('.description') ? card.querySelector('.description').textContent.trim() : '') : '';
+
+      const entry = {
+        id: currentProductId,
+        product: productTitle, // اسم المنتج
+        description: productDescription, // وصف المنتج
+        name,
+        time: Date.now()
+      };
+
+      addSaved(entry);
+      alert("تم حفظ الطلب ✅");
+      closeNameModal();
+    };
+
+    function renderList(){
+      const arr = loadSaved();
+      if(arr.length===0){
+        namesList.innerHTML='<div class="muted small">لا توجد طلبات محفوظة.</div>';
+        return;
+      }
+      // نظهر الأحدث أولاً
+      const rev=[...arr].reverse();
+      namesList.innerHTML='';
+      rev.forEach((item, idx)=>{
+        const el=document.createElement('div');
+        el.className='list-item';
+        // عرض معلومات مفصلة: اسم العميل، المنتج، وصفه، ووقت الطلب
+        const left = document.createElement('div');
+        left.innerHTML = `
+          <div style="font-weight:700">${item.name}</div>
+          <div class="small">المنتج: <b>${item.product}</b></div>
+        `;
+        // إذا يوجد وصف، نعرضه بخط صغير
+        if(item.description && item.description.trim()!==''){
+          const desc = document.createElement('div');
+          desc.className = 'small';
+          desc.style.marginTop='6px';
+          desc.textContent = 'وصف المنتج: ' + item.description;
+          left.appendChild(desc);
+        }
+        const right = document.createElement('div');
+        right.style.textAlign='left';
+        right.innerHTML = `<div class="small">${new Date(item.time).toLocaleString()}</div>`;
+        el.appendChild(left);
+        el.appendChild(right);
+
+        namesList.appendChild(el);
+      });
+    }
+
+    openListBtn.onclick=()=>{
+      listModal.style.display='flex';
+      renderList();
+    };
+    closeListBtn.onclick=()=>listModal.style.display='none';
+
+    // إغلاق المودال عند الضغط خارج المحتوى
+    document.querySelectorAll('.modal-backdrop').forEach(back=>{
+      back.addEventListener('click', (e)=>{
+        if(e.target === back){
+          back.style.display='none';
+        }
+      });
+    });
+
+    // تفادي فقدان التغييرات إذا غيرت DOM لاحقًا — ربط حدث ديناميكي (لـ بطاقات جديدة)
+    const observer = new MutationObserver(()=>{
+      document.querySelectorAll('.enter-name-btn').forEach(btn=>{
+        if(!btn.dataset.bound){
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', e=>{
+            const card=e.target.closest('.card');
+            openNameModal(card.getAttribute('data-id'));
+          });
+        }
+      });
+    });
+    observer.observe(document.getElementById('productsGrid'), {childList:true, subtree:true});
+
+    // اختصار: إذا ضغطت Enter داخل حقل الاسم يحفظ
+    accountInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') saveNameBtn.click();
+      if(e.key === 'Escape') cancelNameBtn.click();
+    });
+  </script>
+</body>
+</html>
